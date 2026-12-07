@@ -1,0 +1,46 @@
+# ===========================================================================
+# SEGURIDAD — leer antes de tocar las credenciales
+# ---------------------------------------------------------------------------
+# La contraseña de Basic-Auth vive en claro en este archivo: quien tenga
+# acceso al repositorio o a la carpeta del sitio puede leerla.
+#   · Rota la contraseña si el repositorio es público o la compartiste.
+#   · Basic-Auth solo funciona en planes Netlify Pro/Enterprise; en el
+#     plan gratuito Netlify ignora esta regla y /admin no queda protegido
+#     por aquí (el panel conserva su propia contraseña en content.js).
+#   · No cifra nada: las credenciales viajan en base64. Por eso el panel
+#     admin exige además su contraseña al entrar.
+# ===========================================================================
+
+/admin
+  Basic-Auth: Andersen:tHgmDiUYkBBDFfVyp8HpLgfm
+  Cache-Control: no-store
+
+/admin/*
+  Basic-Auth: Andersen:tHgmDiUYkBBDFfVyp8HpLgfm
+  Cache-Control: no-store
+
+# Contenido editable: siempre revalidado para que un cambio de textos
+# o de proyectos se vea al instante, sin caché del navegador.
+/data/content.js
+  Cache-Control: no-cache
+
+# Recursos binarios que no cambian de nombre: caché de 7 días.
+# (7 días y no 1 año: ni el panel ni la carpeta del sitio impiden sustituir
+#  una imagen por otra con la misma ruta, y no queremos servirla vieja.)
+/img/*
+  Cache-Control: public, max-age=604800
+
+# Iconos (bootstrap-icons): los ficheros viven en css/fonts/, no en /fonts/*.
+# (La ruta anterior nunca coincidía y la caché no se aplicaba.)
+/css/fonts/*
+  Cache-Control: public, max-age=604800
+
+/videos/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=31536000

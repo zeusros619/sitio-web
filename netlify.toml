@@ -1,0 +1,14 @@
+# ==============================================================
+# Andersen Productions — Configuración de despliegue en Netlify
+# --------------------------------------------------------------
+# Web 100% estática (HTML, CSS y JS puros): NO hay paso de
+# compilación. Todo lo editable vive en data/content.js.
+#
+# Las reglas de redirección (_redirects) y las cabeceras
+# (_headers) viven en sus propios archivos porque funcionan
+# tanto en despliegues por Git como arrastrando la carpeta a
+# app.netlify.com/drop.
+# ==============================================================
+
+[build]
+  publish = "."

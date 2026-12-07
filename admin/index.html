@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administración — Andersen Productions</title>
+  <link rel="icon" type="image/png" href="../img/logo-dark.png" />
+    <link rel="stylesheet" href="../css/bootstrap-icons.min.css" />
+  <script>try{if(localStorage.getItem("ap-consent")==="yes"&&!document.querySelector('link[data-consent-typekit]')){var l=document.createElement("link");l.rel="stylesheet";l.href="https://use.typekit.net/xah5tos.css";l.setAttribute("data-consent-typekit","");document.head.appendChild(l)}}catch(e){}</script>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ================= ACCESO ================= -->
+  <div id="auth" class="auth-screen">
+    <form id="auth-form" class="auth-box">
+      <img src="../img/logo-dark.png" alt="" />
+      <h1 id="auth-title">Acceso de administración</h1>
+      <p id="auth-hint">Introduce la contraseña del panel.</p>
+      <div id="auth-error" class="auth-error" role="alert"></div>
+      <input type="password" id="auth-input" placeholder="Contraseña" autocomplete="current-password" aria-label="Contraseña de administración" aria-describedby="auth-hint" />
+      <button type="submit" class="btn full" id="auth-submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="app" class="hidden">
+
+    <header class="topbar">
+      <span class="brand"><img src="../img/logo-dark.png" alt="" /> Andersen · Administración</span>
+      <span id="status" class="status-dot">Todo publicado</span>
+      <span id="file-size" class="status-dot"></span>
+      <span class="spacer"></span>
+      <span class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="btn-download-top">Descargar content.js</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-logout">Salir</button>
+      </span>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button type="button" role="tab" id="tab-btn-proyectos" data-tab="proyectos" aria-controls="tab-proyectos" aria-selected="true" class="is-active">Proyectos</button>
+      <button type="button" role="tab" id="tab-btn-contacto" data-tab="contacto" aria-controls="tab-contacto" aria-selected="false" tabindex="-1">Contacto</button>
+      <button type="button" role="tab" id="tab-btn-ajustes" data-tab="ajustes" aria-controls="tab-ajustes" aria-selected="false" tabindex="-1">Ajustes</button>
+    </nav>
+
+    <div class="layout">
+
+      <!-- ============ COLUMNAS DE EDICIÓN ============ -->
+      <div id="editor-column">
+        <div id="tab-proyectos" class="tab-pane" role="tabpanel" aria-labelledby="tab-btn-proyectos"></div>
+        <div id="tab-contacto" class="tab-pane hidden" role="tabpanel" aria-labelledby="tab-btn-contacto"></div>
+        <div id="tab-ajustes" class="tab-pane hidden" role="tabpanel" aria-labelledby="tab-btn-ajustes"></div>
+      </div>
+
+      <!-- ============ VISTA PREVIA ============ -->
+      <div class="preview-pane">
+        <div class="preview-bar">
+          <span class="label">Vista previa en vivo</span>
+          <select id="preview-page" aria-label="Página de la vista previa">
+            <option value="inicio">Inicio</option>
+            <option value="art">Art</option>
+            <option value="tech">Tech</option>
+            <option value="events">Events</option>
+            <option value="contacto">Contacto</option>
+            <option value="proyecto">Proyecto</option>
+          </select>
+          <select id="preview-lang" aria-label="Idioma de la vista previa">
+            <option value="es">ESP</option>
+            <option value="en">ENG</option>
+          </select>
+          <button type="button" class="btn-icon" id="preview-refresh" title="Actualizar" aria-label="Actualizar vista previa"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+        </div>
+        <iframe id="preview-frame" title="Vista previa del sitio"></iframe>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL AYUDA ================= -->
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Cómo publicar los cambios</h2>
+      <ol>
+        <li><strong>Nada se publica solo:</strong> «Guardar en la web» actualiza el archivo <code class="inline">content.js</code> de <em>tu equipo</em>. La web en línea (tu dominio) no cambia hasta que subas la carpeta del sitio en el paso 3.</li>
+        <li><strong>Guardar en la web</strong> (recomendado): se abre un cuadro para elegir la carpeta del sitio; confirma la sustitución de <code class="inline">data/content.js</code>. Los cambios quedan aplicados en tu carpeta al instante.</li>
+        <li><strong>Descargar content.js:</strong> reemplaza el archivo <code class="inline">data/content.js</code> de la carpeta del sitio por el descargado (ojo: si el navegador guarda el nuevo como <em>content (1).js</em>, usa ese).</li>
+        <li><strong>Netlify:</strong> arrastra la carpeta entera del sitio sobre <em>app.netlify.com/drop</em>, o conecta tu repositorio de GitHub y sube los cambios (se publica solo).<br />
+            <strong>GitHub Pages:</strong> sube el archivo al repositorio (git add, commit, push). Se publica automáticamente.</li>
+        <li>En unos segundos los cambios ya están en línea en tu dominio. Si algo no te convence, vuelve a publicar la versión anterior: nunca se rompe el diseño, solo cambian los textos y las imágenes.</li>
+      </ol>
+      <div class="close-row">
+        <button type="button" class="btn" id="modal-close">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="../data/content.js"></script>
+  <script src="admin.js"></script>
+<script src="../js/consent.js"></script>
+</body>
+</html>

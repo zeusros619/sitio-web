@@ -1,0 +1,3946 @@
+/* ============================================================
+   ANDERSEN PRODUCTIONS — Estilo global
+   ============================================================ */
+
+:root {
+  --black: #0d0d0d;
+  --white: #ffffff;
+  --bg: #fff;
+  --grey: #737373;
+  --grey-dark: #373737;
+  --red: #c62828;
+  --line: #e6e6e4;
+  /* Borde de CONTROLES (inputs, botones, elementos interactivos): WCAG 1.4.11
+     exige 3:1 contra el fondo. #e6e6e4 solo da 1,25:1, así que se reserva
+     para líneas decorativas (--line) y los controles usan este. */
+  --line-control: #767676;
+  --radius: 10px;
+  --radius-pill: 999px;
+  --container: 1512px;
+  --font: "gotham", "Helvetica Neue", Arial, sans-serif;
+  --transition: 0.3s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--black);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 107px;
+}
+
+/* Responsive: el padding lateral fijo de 107px deja el contenido en ~161px
+   a 375px de ancho. Se reduce por tramos. */
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Enlace de salto al contenido principal (WCAG 2.4.1):
+   invisible hasta que recibe foco por teclado. */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 300;
+  padding: 12px 22px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  transition: top var(--transition);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   ANILLO DE FOCO GLOBAL (WCAG 2.4.7)
+   ------------------------------------------------------------
+   Regla por defecto para todo lo enfocable: los elementos con
+   estilo propio (formulario, carrusel, footer…) la superan por
+   especificidad y conservan el suyo. En zonas oscuras el anillo
+   es blanco para que se vea sobre el fondo.
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+body.page-home:not(.nav-open) .site-header:not(.scrolled) :focus-visible,
+.site-footer :focus-visible,
+.cta-band :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1.3px solid #000;
+  box-sizing: border-box;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.site-header.scrolled,
+body:not(.page-home) .site-header {
+  background: rgba(253, 253, 252, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: none;
+}
+
+/* Mismo fondo blanco sólido que la barra de tech en todas las páginas.
+   El home conserva su color: transparente sobre el hero y traslúcido
+   al hacer scroll (no se toca). */
+body:not(.page-home) .site-header {
+  background: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 49px;
+}
+
+.header-logo {
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+body:not(.page-home) .header-logo,
+.site-header.scrolled .header-logo {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.main-nav {
+  display: flex;
+  gap: 28px;
+}
+
+/* Enlace "Contacto" que solo aparece dentro del menú móvil desplegable */
+.nav-mobile-only {
+  display: none;
+}
+
+.main-nav a,
+.header-right a {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 30%;
+  text-transform: uppercase;
+  color: var(--black);
+  position: relative;
+  padding: 4px 0;
+  transition: opacity var(--transition);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--black);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.main-nav a[aria-current="page"],
+.header-right a[aria-current="page"],
+.main-nav a.active,
+.header-right a.active {
+    font-weight: 700;
+}
+
+.main-nav a:not(.active):not(:hover) {
+  color: var(--grey-dark);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-left: auto;
+  margin-bottom: 5px;
+}
+
+/* Conmutador de idioma */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.lang-switch button {
+  background: none;
+  border: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--grey);
+  padding: 2px 0;
+  transition: color var(--transition);
+}
+
+.lang-switch button.is-active {
+  color: var(--black);
+  font-weight: bold;
+}
+
+.lang-switch span {
+  color: var(--grey);
+}
+
+/* Botón menú móvil */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  width: 30px;
+  height: 24px;
+  position: relative;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--black);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.menu-toggle span:nth-child(1) {
+  top: 2px;
+}
+
+.menu-toggle span:nth-child(2) {
+  top: 11px;
+}
+
+.menu-toggle span:nth-child(3) {
+  top: 20px;
+}
+
+body.nav-open .menu-toggle span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+body.nav-open .menu-toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+body.nav-open .menu-toggle span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ============================================================
+   TIPOGRAFÍA / BOTONES
+   ============================================================ */
+
+.section {
+  padding: 100px 0 100px;
+}
+
+.section-tight {
+  padding: 60px 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.35;
+}
+
+.h1 {
+  font-size: 35px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 5%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.h2 {
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0px;
+  margin-bottom: 100px;
+}
+
+.h3 {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin-bottom: 14px;
+  color: var(--grey-dark);
+}
+
+.lead {
+  color: var(--grey);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.6px;
+  line-height: 28px;
+  text-align: center;
+  max-width: 660px;
+  margin: 26px auto 0;
+}
+
+.body-text {
+  color: var(--grey);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  line-height: 28px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  border: 0;
+  padding: 5px 38px;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.8px;
+  transition: transform var(--transition), opacity var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  background: var(--grey-dark);
+  color: white;
+}
+
+.btn-sm {
+  padding: 5px 34px;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+/* ============================================================
+   HOME — HERO
+   ============================================================ */
+
+.home-hero {
+  padding: 130px 0 78px;
+  text-align: center;
+  background: var(--black);
+  color: var(--white);
+}
+
+.home-hero .monogram {
+  width: 92px;
+  margin: 0 auto 18px;
+  /* El logotipo es oscuro: se fuerza a blanco sobre el hero negro */
+  filter: brightness(0) invert(1);
+}
+
+.wordmark {
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  margin-bottom: 46px;
+}
+
+.home-tagline {
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Cabecera en blanco mientras se ve el hero negro (solo home, sin
+   desplazar y sin menú desplegado; al hacer scroll vuelve a normal). */
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .header-logo {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  filter: brightness(0) invert(1);
+}
+
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .main-nav a,
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .header-right > a,
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .lang-switch button,
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .lang-switch span {
+  color: var(--white);
+}
+
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .main-nav a:not(.active):not(:hover) {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .main-nav a::after {
+  background: var(--white);
+}
+
+body.page-home:not(.nav-open) .site-header:not(.scrolled) .menu-toggle span {
+  background: var(--white);
+}
+
+/* Tarjetas ART / TECH / EVENTS (píldora + imagen + caja de descripción) */
+.category-cards {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--white);
+  transition: transform var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+/*píldora blanca con texto negro sobre el hero negro */
+.category-card__tag {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 1.5px;
+  text-align: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.category-card:hover .category-card__tag {
+  background: var(--black);
+  color: var(--white);
+}
+
+.category-card__media {
+  display: block;
+  overflow: hidden;
+  /* Altura fija para que las tres tarjetas queden alineadas */
+  height: clamp(130px, 11vw, 165px);
+}
+
+.category-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+
+.category-card:hover .category-card__media img {
+  transform: scale(1.05);
+}
+
+/*caja de descripción blanca con texto negro */
+.category-card__desc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 15px 18px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 300;
+  letter-spacing: 3.0px;
+  text-align: center;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.category-card:hover .category-card__desc {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Párrafo introductorio bajo las tarjetas */
+.home-intro {
+  max-width: 1000px;
+  margin: 54px auto 0;
+  font-size: 16px;
+  line-height: 30px;
+  font-weight: 300;
+  letter-spacing: 3.0px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.home-intro strong {
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Ancla de «Nosotros» (nav): el header es fixed de 50px, así que el
+   destino se separa de arriba para no quedar debajo de la cabecera. */
+#nosotros {
+  scroll-margin-top: 66px;
+}
+
+/* ============================================================
+   HOME — SERVICIOS
+   ============================================================ */
+
+/* la sección va sobre fondo negro con píldoras blancas */
+.home-services {
+  background: var(--black);
+  color: var(--white);
+}
+
+.home-services .h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 50px;
+  color: var(--white);
+}
+
+.service-row+.service-row {
+  margin-top: 72px;
+}
+
+.service-row__head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.service-pill {
+  padding: 8px 26px;
+  border: 1px solid var(--white);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--black);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 3.0px;
+  line-height: 1.25;
+  text-align: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.service-pill:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* la píldora descriptiva va en contorno (fondo negro,
+   texto y borde blancos); la de categoría (TECH/ART/EVENTS) va rellena */
+.service-pill--text {
+  background: transparent;
+  color: var(--white);
+}
+
+.service-pill--text:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.service-row__line {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 1px;
+  background: var(--white);
+}
+
+.service-row__body {
+  margin-top: 28px;
+}
+
+.service-row__body p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  line-height: 27px;
+  font-weight: 300;
+  letter-spacing: 3.0px;
+}
+
+.service-row__body p+p {
+  margin-top: 16px;
+}
+
+/* Fila ART: los párrafos se alinean a la derecha (la píldora de
+   categoría queda en el extremo derecho, como en la maqueta) */
+.service-row--end .service-row__body {
+  text-align: right;
+}
+
+/* El CTA de la portada va en negro con texto blanco, igual que el
+   resto de páginas; solo se mantiene el título sin mayúsculas */
+body.page-home .cta-band h2 {
+  text-transform: none;
+  letter-spacing: 3.0px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+body.page-home .cta-band p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 3.0px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+body.page-home .cta-band p a {
+  color: var(--white);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  padding-bottom: 1px;
+  transition: border-color var(--transition);
+}
+
+body.page-home .cta-band p a:hover {
+  border-bottom-color: var(--white);
+}
+
+/* ============================================================
+   HOME — DECLARACIÓN
+   ============================================================ */
+
+.statement {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.statement p {
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 300;
+  letter-spacing: 0.8px;
+  line-height: 28px;
+}
+
+.statement figure {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.statement img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* ============================================================
+   REJILLAS DE CONTENIDO (soluciones / áreas / por qué)
+   ============================================================ */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px 70px;
+  margin-top: 60px;
+}
+
+.grid-item {
+  text-align: center;
+}
+
+.grid-item .body-text {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Círculo negro con icono (soluciones) */
+.icon-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  transition: transform var(--transition);
+}
+
+.grid-item:hover .icon-circle {
+  transform: scale(1.06);
+}
+
+.icon-circle svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* Icono de línea (áreas de especialización) */
+.icon-line {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  color: var(--black);
+}
+
+.icon-line svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   ICONOS (Bootstrap Icons)
+   ============================================================ */
+.icon-circle .bi {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.icon-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-line .bi {
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* "Más servicios" (tech): la tarjeta "Personal técnico" usa icono de línea
+   y las otras tres el círculo de 84 px. En esta rejilla se da a la caja del
+   icono de línea la misma altura (84 px) y el mismo margen inferior (24 px)
+   que el círculo, para que los <h3> de la fila queden exactamente a la
+   misma altura. */
+.grid-2--align-icons .icon-line {
+  height: 84px;
+  margin-bottom: 24px;
+}
+
+.svc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svc-icon .bi {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.footer-social .bi {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.carousel__btn .bi {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.snd-eq__media .carousel__btn .bi {
+  font-size: 17px;
+}
+
+.project-back .bi {
+  font-size: 1em;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
+.grid-item .btn {
+  margin-top: 24px;
+}
+
+/* Elemento centrado a ancho completo (personal técnico) */
+.grid-item-full {
+  grid-column: 1 / -1;
+  max-width: 460px;
+  margin: 10px auto 0;
+}
+
+/* ============================================================
+   FRANJA CTA
+   ============================================================ */
+
+.cta-band {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.cta-band h2 {
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cta-band p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  max-width: 520px;
+  margin: 0 auto 34px;
+}
+
+/* Variante clara: mismo bloque de cierre sobre fondo blanco
+   (maqueta ART: texto oscuro sin franja negra) */
+.cta-band--light {
+  background: transparent;
+  color: var(--black);
+  padding: 30px 0 80px;
+}
+
+.cta-band--light h2 {
+  color: var(--black);
+  text-transform: none;
+  letter-spacing: 1.2px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 600;
+}
+
+.cta-band--light p {
+  color: var(--grey);
+  margin-bottom: 0;
+}
+
+.cta-band--light p a {
+  color: var(--black);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  padding-bottom: 1px;
+  transition: border-color var(--transition);
+}
+
+.cta-band--light p a:hover {
+  border-bottom-color: var(--black);
+}
+
+/* ============================================================
+   GALERÍA DE PROYECTOS
+   ============================================================ */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: block;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.project-card figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 40px 18px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 70px;
+  margin-top: 60px;
+  align-items: start;
+}
+
+.contact-info {
+  text-align: center;
+}
+
+.contact-info dl {
+  margin-top: 34px;
+}
+
+.contact-info dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-top: 26px;
+}
+
+.contact-info dd {
+  color: var(--grey);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.contact-info dd a:hover {
+  color: var(--black);
+}
+
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 38px;
+}
+
+/* Mapa de ubicación */
+.contact-map {
+  margin-top: 46px;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 42vw, 380px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  filter: grayscale(1) contrast(1.06);
+  transition: filter var(--transition);
+}
+
+.contact-map iframe:hover,
+.contact-map iframe:focus {
+  filter: none;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 18px 0 6px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line-control);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  background: var(--bg);
+  color: var(--black);
+  transition: border-color var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--black);
+}
+
+/* Campo marcado como inválido tras la validación nativa (WCAG 3.3.1).
+   El borde rojo #c62828 da 5,62:1 sobre blanco. */
+.contact-form [aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+/* Indicador de foco para navegación por teclado (WCAG 2.4.7).
+   Se limita a :focus-visible para no molestar al clic con ratón. */
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-form .btn {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.form-note {
+  display: none;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--grey-dark);
+}
+
+.form-note.visible {
+  display: block;
+}
+
+.form-note.error {
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* ============================================================
+   EQUIPO (nosotros)
+   ============================================================ */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.team-member {
+  text-align: center;
+}
+
+.team-member img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  filter: grayscale(100%);
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.team-member:hover img {
+  filter: grayscale(0);
+  transform: translateY(-4px);
+}
+
+.team-member h3 {
+  font-size: 12px;
+  margin-top: 14px;
+  letter-spacing: 1.5px;
+}
+
+.team-member p {
+  font-size: 11px;
+  color: var(--grey);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   CARRUSEL DE PROYECTOS
+   ============================================================ */
+
+.carousel {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  /* Sin outline en :focus para evitar doble anillo con ratón;
+     el anillo de teclado se restaura abajo (WCAG 2.4.7). */
+  outline: none;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.25, 0.7, 0.3, 1);
+  will-change: transform;
+}
+
+.carousel__slide {
+  position: relative;
+  min-width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 20px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: var(--white);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.carousel__btn:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel__btn--prev {
+  left: 14px;
+}
+
+.carousel__btn--next {
+  right: 14px;
+}
+
+.carousel__bar {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 2px;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+/* El punto visible mide 7px, pero el <button> ocupa 24×24px para
+   cumplir el tamaño mínimo de objetivo táctil (WCAG 2.5.8). El círculo
+   se pinta en ::before; el botón queda transparente. */
+.carousel__dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.carousel__dot.is-active::before {
+  background: var(--black);
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+.carousel__counter {
+  color: var(--white);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   PÁGINA DE PROYECTO
+   ============================================================ */
+
+.project-back {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+  margin-bottom: 34px;
+  transition: color var(--transition);
+}
+
+.project-back:hover {
+  color: var(--black);
+}
+
+.project-title {
+  margin-bottom: 10px;
+}
+
+.project-meta {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 26px;
+}
+
+.project-carousel {
+  margin-top: 34px;
+}
+
+.project-card--empty {
+  background: var(--white);
+  border: 1px solid var(--black);
+}
+
+.project-card--empty figcaption {
+  background: none;
+  color: var(--black);
+  position: static;
+  padding: 40px 18px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+/* Círculo ART · TECH · EVENTS (capas y posición base) */
+.footer-circle {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.footer-circle__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-circle__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  height: auto;
+}
+
+.footer-circle__node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-block;
+  margin: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+/* ============================================================
+   POLÍTICA DE PRIVACIDAD
+   ============================================================ */
+
+.legal {
+  max-width: 840px;
+}
+
+.legal .svc-lead {
+  margin-bottom: 10px;
+}
+
+.legal h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 42px 0 14px;
+}
+
+.legal p.body-text {
+  color: rgba(13, 13, 13, 0.72);
+  line-height: 28px;
+}
+
+/* ============================================================
+   ANIMACIONES DE APARICIÓN
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================================
+   ART — TARJETAS DE SERVICIOS
+   ============================================================ */
+
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 70px 60px;
+  margin-top: 70px;
+}
+
+.svc-card {
+  text-align: center;
+}
+
+.svc-card--center {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Ocupa toda la fila para centrarse en medio de la página */
+.svc-card--full {
+  grid-column: 1 / -1;
+}
+
+.svc-icon {
+  width: 46px;
+  height: 50px;
+  margin: 0 auto 18px;
+  color: var(--black);
+  transition: transform var(--transition);
+}
+
+.svc-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.svc-card:hover .svc-icon {
+  transform: scale(1.08);
+}
+
+.svc-card .body-text {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.svc-card .btn {
+  margin-top: 26px;
+}
+
+/* ============================================================
+   ART — PROYECTOS DESTACADOS
+   Cada proyecto lleva una etiqueta con línea de puntos y un par
+   imagen/texto alternado. El hueco de imagen (.art-proj__media)
+   es el hueco que más tarde se sustituirá por un carrusel.
+   ============================================================ */
+
+.art-proj+.art-proj {
+  margin-top: 66px;
+}
+
+.art-proj__head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* La etiqueta se sienta a la derecha de la línea (bloque en espejo) */
+.art-proj--end .art-proj__head {
+  flex-direction: row-reverse;
+}
+
+.art-proj__label {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.art-proj__line {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.35);
+}
+
+.art-proj__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+  gap: 46px;
+  align-items: start;
+  margin-top: 34px;
+}
+
+/* Bloque en espejo: texto a la izquierda, imagen a la derecha */
+.art-proj--end .art-proj__body {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+}
+
+.art-proj--end .art-proj__media {
+  order: 2;
+}
+
+/* Placeholder de imagen (neutro): estas figuras están vacías hasta que
+   se sustituyan por un carrusel real (APCarousel.mount). */
+.art-proj__media,
+.svc-media {
+  aspect-ratio: 16 / 9;
+  border: 1px dashed rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.art-proj__media {
+  margin: 0;
+}
+
+.svc-media {
+  margin: 44px auto 0;
+}
+
+.art-proj__text {
+  text-align: center;
+}
+
+.art-proj--end .art-proj__text {
+  text-align: left;
+}
+
+.art-proj__sub {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.art-proj--end .art-proj__sub {
+  text-align: left;
+}
+
+.art-proj__text p {
+  color: var(--grey);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.4px;
+  line-height: 26px;
+}
+
+.art-proj__text p+p {
+  margin-top: 16px;
+}
+
+/* ============================================================
+   ART — PÁGINAS DE SERVICIO (detalle)
+   ============================================================ */
+
+.svc-detail .h1 {
+  text-align: left;
+  margin-left: 0;
+  max-width: none;
+}
+
+.svc-lead {
+  max-width: 640px;
+  margin: 30px 0 0;
+  color: var(--grey);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  line-height: 28px;
+  text-align: left;
+}
+
+.svc-lead--strong {
+  color: var(--black);
+  font-size: 15.5px;
+}
+
+.svc-lead+.svc-lead {
+  margin-top: 22px;
+}
+
+.svc-link {
+  color: var(--black);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  padding-bottom: 1px;
+  transition: opacity var(--transition);
+}
+
+.svc-link:hover {
+  opacity: 0.6;
+}
+
+.svc-block {
+  margin-top: 90px;
+}
+
+.svc-block.align-left {
+  max-width: 560px;
+}
+
+.svc-block.align-right {
+  max-width: 560px;
+  margin-left: auto;
+  text-align: right;
+}
+
+.svc-block h2 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 16px;
+}
+
+.svc-pending {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.svc-pending--solo {
+  margin-top: 26px;
+}
+
+.svc-mail {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--black);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: opacity var(--transition);
+}
+
+.svc-mail:hover {
+  opacity: 0.6;
+}
+
+/* Título centrado (maqueta de detalle ART) */
+.svc-detail .h1.h1--center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 820px;
+}
+
+/* Lead e intro centrados (maqueta ESCANEO DE OBRA) */
+.svc-lead--center {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.svc-lead--gap {
+  margin-top: 44px;
+}
+
+.svc-media--hero {
+  max-width: 480px;
+}
+
+/* Rejilla común de 3 columnas: la ficha "Hardware" y las tres fichas
+   técnicas comparten columnas, de modo que miden lo mismo de ancho */
+.svc-split,
+.svc-card-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+/* Fila: ficha de texto a la izquierda + hueco de imagen a la derecha */
+.svc-split {
+  align-items: stretch;
+  margin-top: 80px;
+}
+
+/* La imagen ocupa las dos últimas columnas: su borde derecho queda
+   alineado con el del contenedor (y con el de la tercera ficha),
+   como en la maqueta. Sin ratio forzado, que desbordaría a la derecha. */
+.svc-split>.svc-media {
+  grid-column: 2 / -1;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+/* Variante ESCANEO 3D: cuatro fichas en 2x2 a la izquierda y hueco
+   de imagen a la derecha, ocupando la imagen toda la altura de la fila */
+.svc-split--quad {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+.svc-ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Fichas con borde (maqueta ESCANEO DE OBRA) */
+.svc-ficha {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 20px;
+  text-align: center;
+}
+
+.svc-ficha h2 {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.svc-ficha p {
+  color: var(--grey-dark);
+  font-size: 14.5px;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  line-height: 25px;
+  text-align: center;
+  text-align-last: center;
+}
+
+.svc-ficha p+p {
+  margin-top: 14px;
+}
+
+/* El texto en negrita de las fichas debe verse realmente en negrita
+   (el párrafo va en peso 300, con lo que <strong> solo llegaría a 400) */
+.svc-ficha strong {
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* Tres fichas en fila (hereda la rejilla común de arriba) */
+.svc-card-row {
+  margin-top: 40px;
+}
+
+/* Línea de contacto final */
+.svc-contact {
+  margin-top: 64px;
+  text-align: center;
+  color: var(--grey);
+  font-size: 16px;
+  letter-spacing: 0.4px;
+}
+
+.svc-contact a {
+  color: var(--black);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  padding-bottom: 1px;
+  transition: border-color var(--transition);
+}
+
+.svc-contact a:hover {
+  border-bottom-color: var(--black);
+}
+
+/* ============================================================
+   TECH — PÁGINA DE ALQUILER DE SONIDO
+   ============================================================ */
+
+.svc-block p.snd-block-text {
+  font-size: 20px;
+  font-weight: 300;
+  max-width: 380px;
+  margin-top: 14px;
+  color: var(--grey);
+  letter-spacing: 0.5px;
+  line-height: 28px;
+}
+
+.svc-block.align-right p.snd-block-text {
+  margin-left: auto;
+}
+
+/* Bloques de equipo: texto ↔ lista de equipos (dos columnas alternadas) */
+.snd-eq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  margin-top: 74px;
+}
+
+.snd-eq--rev .snd-eq__text {
+  order: 2;
+}
+
+.snd-eq--rev .snd-eq__list {
+  order: 1;
+}
+
+.snd-eq h2 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  margin-bottom: 16px;
+}
+
+.snd-eq__lead {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0.3px;
+  color: var(--black);
+  margin-bottom: 18px;
+  max-width: 430px;
+}
+
+.snd-eq__body {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 28px;
+  letter-spacing: 0.3px;
+  color: var(--grey);
+  max-width: 430px;
+}
+
+/* Segundo párrafo de un mismo bloque de texto */
+.snd-eq__body+.snd-eq__body {
+  margin-top: 22px;
+}
+
+.snd-eq__list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.snd-eq__list li {
+  font-size: 13.5px;
+  line-height: 28px;
+  letter-spacing: 0.3px;
+  color: var(--grey-dark);
+  margin-bottom: 15px;
+}
+
+.left {
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+}
+
+/* Carrusel de equipo: foto + nombre del producto debajo */
+.snd-eq__text,
+.snd-eq__media {
+  min-width: 0;
+}
+
+.snd-eq__media {
+  margin-top: 4px;
+}
+
+.snd-eq__media .carousel {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.snd-eq__media .carousel__slide {
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.snd-eq__media .carousel__slide img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f2f2f0;
+}
+
+.snd-eq__media .carousel__caption {
+  position: static;
+  padding: 14px 12px 4px;
+  background: none;
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  min-height: 58px;
+}
+
+.snd-eq__media .carousel__bar {
+  position: static;
+  padding-bottom: 14px;
+}
+
+.snd-eq__media .carousel__btn {
+  top: 36%;
+  width: 40px;
+  height: 40px;
+}
+
+.snd-eq__media .carousel__btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.snd-eq__media .carousel__dot::before {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.snd-eq__media .carousel__dot.is-active::before {
+  background: var(--black);
+}
+
+.snd-eq__media .carousel__counter {
+  color: var(--grey);
+  text-shadow: none;
+}
+
+.snd-eq__nofoto {
+  font-size: 12.5px;
+  color: var(--grey);
+  letter-spacing: 0.4px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .snd-eq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 56px;
+  }
+
+  .snd-eq--rev .snd-eq__text,
+  .snd-eq--rev .snd-eq__list {
+    order: initial;
+  }
+}
+
+/* Bloque con imagen lateral (PA) */
+.svc-block.svc-block--media {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.svc-block--media .block-media {
+  margin: 0;
+}
+
+.svc-block--media .block-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.svc-block--media .block-media figcaption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--grey);
+  font-size: 12.5px;
+  letter-spacing: 0.8px;
+}
+
+.snd-note {
+  max-width: 780px;
+  margin: 64px auto 0;
+  text-align: center;
+  letter-spacing: 0.5px;
+  line-height: 28px;
+}
+
+.snd-note a {
+  color: var(--black);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  padding-bottom: 1px;
+  font-weight: 500;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+
+  /* La barra superior conserva logo, idioma y hamburguesa siempre
+     visibles y en su sitio; el desplegable baja desde arriba. */
+  .header-logo,
+  .header-right {
+    position: relative;
+    z-index: 120;
+  }
+
+  .header-right {
+    gap: 32px;
+  }
+
+  /* En móvil los enlaces del header viven dentro del desplegable, no en la barra */
+  .header-right>a {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 84px 0 26px;
+    background: var(--bg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    transform: translateY(-100%);
+    /* Cerrado: fuera de pantalla Y fuera del árbol de accesibilidad.
+       Sin visibility:hidden los enlaces seguirían siendo enfocables con
+       Tab y leería el lector de pantalla (WCAG 2.4.3 / 1.3.2). */
+    visibility: hidden;
+    transition: transform var(--transition), visibility 0s linear 0.3s;
+  }
+
+  body.nav-open .main-nav {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--transition), visibility 0s;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+  }
+
+  .main-nav .nav-mobile-only {
+    display: block;
+  }
+
+  .category-cards {
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 16px;
+  }
+
+  .category-card {
+    gap: 10px;
+  }
+
+  .category-card__tag {
+    padding: 7px 8px;
+    letter-spacing: 1px;
+  }
+
+  .category-card__media {
+    height: clamp(120px, 15vw, 150px);
+  }
+
+  .category-card__desc {
+    padding: 12px 12px;
+    line-height: 21px;
+  }
+
+  .home-intro {
+    margin-top: 44px;
+    line-height: 27px;
+  }
+
+  /* Las píldoras de servicio admiten ajuste de texto para no desbordar */
+  .service-row__head {
+    gap: 12px;
+  }
+
+  .service-pill {
+    padding: 7px 18px;
+  }
+
+  .service-row__body {
+    margin-top: 22px;
+  }
+
+  .service-row--end .service-row__body {
+    text-align: right;
+  }
+
+  .service-row+.service-row {
+    margin-top: 44px;
+  }
+
+  .statement {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .statement p {
+    text-align: center;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .svc-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .svc-card--center {
+    max-width: none;
+  }
+
+  /* Detalle ART: las fichas y la fila con imagen se apilan */
+  .svc-split,
+  .svc-card-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .svc-split {
+    margin-top: 56px;
+  }
+
+  .svc-split>.svc-ficha,
+  .svc-split>.svc-media {
+    grid-column: auto;
+  }
+
+  .svc-split .svc-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .svc-card-row {
+    margin-top: 40px;
+  }
+
+  /* Los proyectos destacados se apilan: etiqueta, imagen y texto */
+  .art-proj__label {
+    white-space: normal;
+  }
+
+  .art-proj__body,
+  .art-proj--end .art-proj__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .art-proj--end .art-proj__media {
+    order: initial;
+  }
+
+  .art-proj__text,
+  .art-proj__sub,
+  .art-proj--end .art-proj__text,
+  .art-proj--end .art-proj__sub {
+    text-align: left;
+  }
+
+  .svc-block {
+    margin-top: 64px;
+  }
+
+  .svc-block.align-left,
+  .svc-block.align-right {
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .svc-block.align-right p.snd-block-text {
+    margin-left: 0;
+  }
+
+  .svc-block.svc-block--media {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 520px) {
+
+  /* En móvil las tarjetas ART/TECH/EVENTS se apilan a una columna */
+  .category-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .category-card__media {
+    height: 190px;
+  }
+
+  .category-card__desc {
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .home-intro {
+    font-size: 16px;
+  }
+
+  /* Las píldoras de servicio admiten salto de línea para no desbordar */
+  .service-pill {
+    padding: 7px 20px;
+    font-size: 15px;
+  }
+
+  .service-row__line {
+    min-width: 30px;
+  }
+
+  .service-row__body,
+  .service-row--end .service-row__body {
+    text-align: right;
+  }
+
+  .btn-row {
+    gap: 14px;
+  }
+
+  .btn {
+    padding: 5px 30px;
+  }
+
+  /* En móvil el texto justificado de las fichas se alinea a la izquierda */
+  .svc-ficha {
+    padding: 22px 18px 26px;
+  }
+
+  .svc-ficha p {
+    text-align: left;
+    text-align-last: left;
+  }
+
+  .svc-ficha-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   TECH — Banner de vídeo de departamento
+   ============================================================ */
+
+.video-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(150px, 10vw, 520px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--black);
+  background: black center 40% / cover no-repeat;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.banner-overlay .h1 {
+  color: #fff;
+  max-width: 920px;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.65);
+}
+
+.video-banner video {
+  width: 100%;
+  height: 372px;
+  object-fit: cover;
+  display: block;
+  background: transparent;
+}
+
+.video-banner--art {
+  background-image: url("../img/proyectos/oasis-of-the-sean-andersen-productions.webp");
+}
+
+/* ============================================================
+   TECH — Ajustes del banner según maqueta (header tech.png)
+   (Los ajustes de la barra de navegación —blanco sólido, borde
+   negro inferior, logo 24px y gaps 28/32px— son comunes a todas
+   las páginas y viven en la sección HEADER de este archivo.)
+   ============================================================ */
+
+/* Banner: 323px de alto sobre 1512px de ancho en la maqueta (~21.4%) */
+body.page-tech .video-banner {
+  height: clamp(200px, 21.4vw, 340px);
+  border-bottom: 0;
+}
+
+/* Título a dos líneas: ~35px, interlínea ~41px, ancho máx. ~820px */
+body.page-tech .banner-overlay {
+  padding: 0 24px;
+}
+
+body.page-tech .banner-overlay .h1 {
+  line-height: 1.18;
+  max-width: 820px;
+}
+
+/* Título del banner a una sola línea (maqueta tech-sonido) */
+body.page-tech .banner-overlay--wide .h1 {
+  max-width: 1260px;
+}
+
+/* ============================================================
+   TECH — SONIDO (maqueta nueva)
+   ============================================================ */
+
+/* Intro bajo el banner */
+
+.snd-hero__text {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: 0.2px;
+  color: var(--black);
+}
+
+.snd-hero .btn-row {
+  margin-top: 56px;
+  gap: 50px;
+}
+
+/* Banda oscura de servicios */
+.snd-band {
+  background: var(--black);
+  color: var(--white);
+  padding: 126px 0 130px;
+}
+
+.snd-band__grid {
+  display: block;
+}
+
+.snd-band__title {
+  margin: 0;
+  max-width: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--white);
+}
+
+.snd-band__text {
+  margin: 50px 0 0 auto;
+  max-width: 750px;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+/* Rejilla de tarjetas de equipamiento */
+.eq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  padding: 0 5px;
+}
+
+.eq-card {
+  border: 1.3px solid var(--black);
+  padding: 24px 24px 0;
+  /* Columna flex para poder anclar el carrusel al marco inferior
+     cuando la rejilla estira la tarjeta a la altura de su pareja */
+  display: flex;
+  flex-direction: column;
+}
+
+.eq-card__title {
+  margin: 0 0 25px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  line-height: 1.35;
+}
+
+.eq-card__sub {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+  color: var(--black);
+}
+
+.eq-card__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.eq-card__body + .eq-card__body {
+  margin-top: 18px;
+}
+
+.eq-card__media {
+  /* margin-top:auto: el hueco que deja la rejilla al estirar la tarjeta
+     se acumula aquí y el carrusel queda pegado al marco inferior.
+     padding-top:47px mantiene la separación mínima con el texto. */
+  margin: auto -24px 0;
+  padding-top: 47px;
+}
+
+/* Las diapositivas van escritas en el HTML (fotos y pies de foto);
+   hasta que js/carousel.js las monta dentro de .carousel no se
+   muestran, para que no se apilen ni parpadeen al cargar. */
+.eq-card__media > .carousel__slide {
+  display: none;
+}
+
+/* Montadas: la foto lleva su propia caja 16/10 y la franja negra
+   del pie va debajo, en flujo normal, sin tapar la imagen. */
+.eq-card__media .carousel .carousel__slide {
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.eq-card__media .carousel .carousel__slide img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+/* Carrusel de tarjeta: indicadores sobre la foto y pie en barra negra */
+.eq-card__media .carousel {
+  display: flex;
+  flex-direction: column;
+  border-radius: inherit;
+}
+
+.eq-card__media .carousel__bar {
+  position: static;
+  order: -1;
+  justify-content: center;
+  padding-bottom: 27px;
+}
+
+.eq-card__media .carousel__dot::before {
+  background: var(--white);
+}
+
+.eq-card__media .carousel__dot.is-active::before {
+  background: var(--black);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.eq-card__media .carousel__counter {
+  display: none;
+}
+
+
+.eq-card__media .carousel__caption {
+  position: static;
+  background: var(--black);
+  padding: 0 25px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+}
+
+.eq-card__media .carousel__btn {
+  width: 38px;
+  height: 38px;
+}
+
+.snd-equip .btn-row {
+  margin-top: 100px;
+}
+
+/* Sección oscura de tipos de evento */
+.snd-cases {
+  background: var(--black);
+  color: var(--white);
+  padding: 130px 0 130px;
+}
+
+.snd-cases__title {
+  text-align: left;
+  color: var(--white);
+  margin-bottom: 80px;
+}
+
+.snd-cases__list {
+  display: flex;
+  flex-direction: column;
+  gap: 67px;
+}
+
+.snd-case {
+  width: 48%;
+  min-width: 300px;
+}
+
+.snd-case:nth-child(1) {
+  margin-left: 0;
+}
+
+.snd-case:nth-child(2) {
+  margin-left: 26%;
+}
+
+.snd-case:nth-child(3) {
+  margin-left: 52%;
+}
+
+.snd-case img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 625 / 241;
+  object-fit: cover;
+}
+
+.snd-case h3 {
+  margin: 13px 0 7px;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.35;
+  letter-spacing: 1.4px;
+  color: var(--white);
+}
+
+.snd-case p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+/* Cierre */
+.snd-close {
+  padding: 100px 0;
+}
+
+.snd-close__lead {
+  max-width: 1140px;
+  margin: 0 auto 40px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: 0.1px;
+  color: var(--black);
+}
+
+.snd-close .snd-note {
+  max-width: 780px;
+  margin-top: 36px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.snd-close .btn-row {
+  margin-top: 50px;
+}
+
+@media (max-width: 960px) {
+  .eq-grid {
+    column-gap: 28px;
+    row-gap: 52px;
+  }
+
+  .snd-case {
+    width: 56%;
+  }
+
+  .snd-case:nth-child(1) {
+    margin-left: 0;
+  }
+
+  .snd-case:nth-child(2) {
+    margin-left: 20%;
+  }
+
+  .snd-case:nth-child(3) {
+    margin-left: 34%;
+  }
+}
+
+@media (max-width: 820px) {
+  .snd-band__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .snd-band__text {
+    justify-self: start;
+    margin-left: 0;
+    max-width: none;
+  }
+
+  .eq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 46px;
+  }
+
+  .snd-case,
+  .snd-case:nth-child(1),
+  .snd-case:nth-child(2),
+  .snd-case:nth-child(3) {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .snd-hero__text {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .snd-band {
+    padding: 44px 0;
+  }
+
+  .snd-band__title {
+    font-size: 18px;
+    letter-spacing: 1.2px;
+  }
+
+  .snd-cases {
+    padding: 56px 0 64px;
+  }
+
+  .snd-case h3 {
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   TECH — Etiquetas de tipo de evento
+   ============================================================ */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1294px;
+  margin: 50px auto 0;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid var(--black);
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  width: 244px;
+  height: 44px;
+}
+
+.chip:hover {
+  background: var(--grey-dark);
+  color: var(--white);
+}
+
+.chip.is-active,
+.chip.is-active:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Carrusel bajo cada chip de tipo de evento (TECH).
+   Ocupa todo el ancho del contenedor y usa una caja panorámica
+   (12/5 ≈ 2.4:1, como en el ejemplo) con object-fit: cover: las
+   fotos se ven tan grandes como en la referencia y llenan la caja
+   sin bandas blancas a los lados. */
+.event-carousel {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.event-carousel .carousel__slide {
+  aspect-ratio: 12 / 5;
+}
+
+.event-carousel .carousel__slide img {
+  object-fit: cover;
+}
+
+/* Estado vacío: chips sin proyecto asignado (galas, inauguraciones) */
+.event-carousel__empty {
+  margin: 0;
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0.4px;
+  color: var(--grey-dark);
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px dashed rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius);
+}
+
+.event-carousel__empty a {
+  color: var(--black);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+.event-carousel__empty a:hover {
+  opacity: 0.6;
+}
+
+/* ============================================================
+   TECH — Secciones de la página de producción técnica
+   ============================================================ */
+
+/* Franja oscura (soluciones y "por qué") */
+.section--dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+body.page-tech .section--dark {
+  padding: 130px 0 130px;
+}
+
+body.page-tech #catalogo {
+  padding-bottom: 84px;
+}
+
+body.page-tech .tech-serv .h2 {
+  margin-bottom: 97px;
+}
+
+body.page-tech .tech-projects {
+  padding-top: 98px;
+  padding-bottom: 107px;
+}
+
+body.page-tech .tech-why {
+  padding-bottom: 131px;
+}
+
+body.page-tech .tech-events {
+  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  padding-top: 97px;
+}
+
+/* Lead introductorio: mismo patrón que .lead pero en negro y más ancho */
+.lead--strong {
+  color: var(--black);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 26px;
+  max-width: 825px;
+  margin-top: 0;
+}
+
+/* Botón cuadrado, más compacto que el .btn genérico */
+.btn--square {
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 4%;
+  width: 216px;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px 0 10px;
+}
+
+body.page-tech .tech-lead .btn-row {
+  margin-top: 52px;
+}
+
+/* ---------- Soluciones técnicas (título a la izquierda) ---------- */
+
+.tech-sol {
+  display: block;
+  margin-bottom: 129px;
+}
+
+.tech-sol__title {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.tech-sol__text {
+  color: var(--white);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 1%;
+  max-width: 702px;
+  margin-left: auto;
+  margin-top: 49px;
+}
+
+/* ---------- Panel blanco de alquiler de material ---------- */
+
+.tech-panel {
+  background: var(--white);
+  color: var(--black);
+  padding: 100px 127px;
+  text-align: center;
+}
+
+.tech-panel .h2 {
+  margin-bottom: 50px;
+}
+
+.tech-panel__lead {
+  color: var(--black);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  max-width: 857px;
+  margin: 0 auto;
+}
+
+.tech-rent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 69px 95px;
+  margin-top: 100px;
+  text-align: left;
+}
+
+.tech-rent-card {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  max-width: 472px;
+  min-width: 0;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.tech-rent-card img {
+  width: 100%;
+  aspect-ratio: 474 / 337;
+  object-fit: cover;
+  filter: grayscale(0);
+  transition: transform 0.6s cubic-bezier(0.25, 0.7, 0.3, 1),
+    filter 0.5s ease;
+}
+
+.tech-rent-card:hover img {
+  filter: grayscale(100%) brightness(80%);
+}
+
+.tech-rent-card h3 {
+  color: var(--black);
+  text-transform: uppercase;
+  font-size: 18px;
+  letter-spacing: 0;
+  margin-top: 11px;
+  font-weight: 700;
+}
+
+.tech-rent-card p {
+  color: var(--black);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 300;
+  margin-top: 12px;
+}
+
+.tech-panel .btn-row {
+  margin-top: 107px;
+}
+
+/* ---------- Más servicios (tarjetas con borde e imagen alterna) ---------- */
+
+.tech-serv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 69px 99px;
+  margin-top: 0;
+}
+
+.tech-serv-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  border: 1px solid var(--black);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+  width: auto;
+  max-width: 597px;
+  height: 182px;
+}
+
+.tech-serv-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px 18px 0;
+}
+
+.tech-serv-card__body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 26px;
+  margin-bottom: 12px;
+}
+
+.tech-serv-card__body p {
+  color: var(--black);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.tech-serv-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tarjeta espejo: imagen a la izquierda, texto a la derecha */
+.tech-serv-card--flip {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.tech-serv-card--flip .tech-serv-card__body {
+  order: 2;
+  text-align: right;
+}
+
+.tech-serv-card--flip img {
+  order: 1;
+}
+
+/* ---------- Por qué Andersen (rejilla escalonada sobre fondo oscuro) ---------- */
+
+.tech-why__title {
+  text-align: left;
+  margin-bottom: 100px;
+}
+
+.tech-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 0;
+  margin-left: 22.1%;
+  align-items: start;
+}
+
+.tech-why-item:nth-child(2) {
+  margin-top: 67px;
+}
+
+.tech-why-item:nth-child(3) {
+  margin-top: 131px;
+}
+
+.tech-why-item h3 {
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  line-height: 23px;
+  margin-bottom: 10px;
+}
+
+.tech-why-item p {
+  color: var(--white);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Proyectos destacados ---------- */
+
+.tech-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 69px;
+  margin-top: 0;
+}
+
+.tech-proj img {
+  width: 100%;
+  aspect-ratio: 387 / 367;
+  object-fit: cover;
+}
+
+.tech-proj h3 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin-top: 11px;
+}
+
+.tech-proj p {
+  color: var(--black);
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 300;
+  margin-top: 14px;
+}
+
+.tech-proj__pax {
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  margin-top: 11px;
+}
+
+/* ---------- Ampliación de imagen (lightbox de proyectos destacados) ---------- */
+
+.tech-proj__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.tech-proj__zoom img {
+  transition: transform var(--transition);
+}
+
+.tech-proj__zoom:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(13, 13, 13, 0.94);
+}
+
+.lightbox.is-open {
+  display: flex;
+  animation: lightbox-in 0.25s ease both;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  width: min(96vw, 1600px);
+  max-width: none;
+}
+
+.lightbox__img {
+  display: block;
+  width: 100%;
+  height: min(88vh, 1000px);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  color: var(--white);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.lightbox__caption:empty {
+  display: none;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(13, 13, 13, 0.35);
+  color: var(--white);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Nota de contacto + pie (maqueta "footer tech") ---------- */
+
+/* Franja superior: línea de 1px sobre el contenedor */
+body.page-tech .tech-contact {
+  padding-top: 0;
+  padding-bottom: 100px;
+}
+
+body.page-tech .tech-contact .container {
+  padding-top: 100px;
+}
+
+body.page-tech .tech-contact__note {
+  max-width: none;
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 48px;
+}
+
+body.page-tech .tech-contact__note a {
+  color: inherit;
+  font-weight: 500;
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-size: 16px;
+}
+
+body.page-tech .tech-contact .btn-row {
+  margin-top: 0;
+}
+
+body.page-tech .tech-contact .btn--square {
+  color: var(--white);
+  height: 45px;
+  line-height: 46px;
+  padding: 0 58px;
+  letter-spacing: 1px;
+}
+
+/* ---------- Pie: 3 columnas (contacto · círculo · navegación) ---------- */
+
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 20px 0 20px;
+  min-height: 257px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-grid__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 40px;
+}
+
+.footer-grid__col--start {
+  align-items: flex-start;
+}
+
+.footer-grid__col--end {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* Columna izquierda: dirección · teléfono y correo */
+.footer-addr {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24.5px;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.footer-reach {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.footer-reach a {
+  color: var(--white);
+}
+
+.footer-reach a:hover,
+.footer-reach a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Columna izquierda: redes sociales (iconos lisos, sin círculo) */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Mínimo 24×24px de área táctil (WCAG 2.5.8); el icono de 20px
+     sigue viéndose igual porque el padding es transparente. */
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1;
+  transition: opacity var(--transition);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  opacity: 0.7;
+}
+
+/* Columna derecha: enlaces + copyright */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 15px;
+  line-height: 26px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  color: var(--white);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  opacity: 0.7;
+}
+
+/* Avisos legales (minúsculas, sin versalitas) */
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 400;
+}
+
+.footer-legal a {
+  color: var(--white);
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  opacity: 0.7;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+/* Círculo ART · TECH · EVENTS */
+.footer-circle {
+  width: 224px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.footer-circle__svg path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.5;
+  stroke-linecap: butt;
+}
+
+.footer-circle__logo {
+  width: 120px;
+  margin-left: 4px;
+  margin-top: -1px;
+}
+
+.footer-circle__node {
+  padding: 0;
+  border-radius: 0;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.footer-circle__node:hover,
+.footer-circle__node:focus-visible {
+  opacity: 0.7;
+}
+
+.separador {
+  display: block;
+  width: 1297px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  border: none;
+  border-top: 1.3px solid var(--grey-dark);
+}
+
+/* ============================================================
+   TECH — Responsive
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .tech-sol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+
+  .tech-sol__title,
+  .tech-sol__text {
+    text-align: center;
+  }
+
+  .tech-why-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .tech-why-item:nth-child(2),
+  .tech-why-item:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .tech-why__title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .tech-proj-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 48px 26px;
+  }
+
+  .tech-rent-card {
+    width: 100%;
+    max-width: 100%;
+    /* Altura fija: recortaba la tarjeta si el texto crecía (EN/zoom 200%). */
+    height: auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .tech-rent-card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* Franja oscura y títulos: se recorta el aire de escritorio */
+  body.page-tech .section--dark {
+    padding: 76px 0;
+  }
+
+  body.page-tech #catalogo {
+    padding-bottom: 56px;
+  }
+
+  body.page-tech .h2 {
+    margin-bottom: 56px;
+  }
+
+  /* Panel blanco: sin este ajuste el padding de 127px deja el interior en 0px */
+  .tech-panel {
+    padding: 64px 36px;
+  }
+
+  .tech-panel .h2 {
+    margin-bottom: 34px;
+  }
+
+  .tech-panel__lead {
+    line-height: 24px;
+  }
+
+  .tech-panel .btn-row {
+    margin-top: 56px;
+  }
+
+  /* Tarjetas de servicios: ancho fluido, si no desbordan la rejilla */
+  .tech-serv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tech-serv-card,
+  .tech-serv-card--flip {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .event-carousel {
+    width: 100%;
+  }
+
+  .chip-row {
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .chip {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    padding: 10px 16px;
+    white-space: normal;
+  }
+
+  /* Título del banner: a 35px no cabe en los ~200px de alto del banner */
+  body.page-tech .banner-overlay .h1 {
+    font-size: clamp(20px, 6vw, 35px);
+  }
+}
+
+@media (max-width: 820px) {
+  .tech-serv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tech-rent-grid {
+    gap: 40px;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .tech-rent-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tech-panel {
+    padding: 48px 20px;
+  }
+
+  .btn--square {
+    max-width: 100%;
+  }
+
+  .lightbox {
+    padding: 16px;
+  }
+
+  .lightbox__close {
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .lightbox__img {
+    max-height: calc(100vh - 130px);
+  }
+
+  .lightbox__caption {
+    font-size: 14px;
+  }
+
+  .tech-proj-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En móvil la caja panorámica 12/5 dejaría la foto en ~140px de
+     alto: se vuelve a una proporción más legible. */
+  .event-carousel .carousel__slide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .tech-serv-card,
+  .tech-serv-card--flip {
+    grid-template-columns: minmax(0, 1fr);
+    /* La imagen apilada ya no cabe en 182px: sin esto el cuerpo de la
+       tarjeta queda fuera de cuadro por overflow:hidden. */
+    height: auto;
+    overflow: visible;
+  }
+
+  .tech-serv-card--flip .tech-serv-card__body,
+  .tech-serv-card--flip img {
+    order: 0;
+  }
+
+  .tech-serv-card img {
+    /* Recorte fijo con cover: sin esto, una imagen vertical desborda
+       la tarjeta y el body queda fuera de cuadro. */
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .tech-serv-card__body {
+    padding: 26px 24px 30px;
+  }
+}
+
+/* ---------- Nota de contacto + pie (responsive) ---------- */
+
+@media (max-width: 960px) {
+  body.page-tech .tech-contact {
+    padding-bottom: 72px;
+  }
+
+  body.page-tech .tech-contact .container {
+    padding-top: 72px;
+  }
+
+  body.page-tech .tech-contact__note {
+    font-size: 17px;
+    line-height: 26px;
+    margin-bottom: 34px;
+  }
+
+  body.page-tech .tech-contact .btn--square {
+    padding: 0 46px;
+  }
+
+  .site-footer {
+    padding: 76px 0;
+    height: auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+    justify-items: center;
+  }
+
+  .footer-grid__col {
+    min-height: 0;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-legal {
+    align-items: center;
+  }
+
+  .footer-addr {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  body.page-tech .tech-contact .btn--square {
+    height: 44px;
+    line-height: 44px;
+    padding: 0 34px;
+    font-size: 13px;
+  }
+
+  .footer-circle {
+    width: 200px;
+  }
+
+  .footer-circle__logo {
+    width: 123px;
+  }
+
+  .footer-circle__node {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+  }
+
+  .footer-addr,
+  .footer-reach {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   CONTACTO (maqueta contacto.png)
+   ------------------------------------------------------------
+   Banner con foto de fondo y el título «CONTACTO», y dos
+   columnas: datos de contacto + mapa a la izquierda y
+   formulario «ESCRÍBENOS» a la derecha.
+   ============================================================ */
+
+.contact-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 21.3vw, 340px);
+  overflow: hidden;
+  background: var(--black);
+}
+
+.contact-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.contact-banner .h1 {
+  color: var(--white);
+  max-width: none;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* Rejilla: dos columnas de igual ancho con un callejón amplio */
+.contact-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 150px;
+  margin-top: 0;
+  align-items: start;
+}
+
+.contact-info {
+  text-align: left;
+}
+
+/* Titular de columna: «ANDERSEN PRODUCTIONS» / «ESCRÍBENOS» */
+.contact-title {
+  margin: 0 0 26px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.contact-addr {
+  margin: 0;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--black);
+}
+
+/* Teléfono y correo a la izquierda, redes sociales a la derecha */
+.contact-reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.contact-reach__lines {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 400;
+}
+
+.contact-reach__lines a {
+  color: var(--black);
+}
+
+.contact-reach__lines a:hover,
+.contact-reach__lines a:focus-visible {
+  text-decoration: underline;
+}
+
+.contact-reach .footer-social a {
+  color: var(--black);
+}
+
+/* Mapa de ubicación (a color y sin marco, como en la maqueta) */
+.contact-map {
+  margin-top: 27px;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 30vw, 464px);
+  border: 0;
+  border-radius: 0;
+  filter: none;
+}
+
+/* ---------- Formulario: sin caja, campos a sangre ---------- */
+
+.contact-form {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.contact-form .contact-title {
+  margin: 0 0 26px;
+}
+
+.contact-form label {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: none;
+  color: var(--black);
+}
+
+.form-field + .form-field {
+  margin-top: 30px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  color: var(--black);
+}
+
+.contact-form textarea {
+  height: 185px;
+  min-height: 0;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.contact-form .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 216px;
+  max-width: 100%;
+  height: 45px;
+  margin-top: 26px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  border-radius: 0;
+}
+
+/* ---------- Contacto: pantallas intermedias y móvil ---------- */
+
+@media (max-width: 1200px) {
+  .contact-grid {
+    gap: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-banner {
+    height: clamp(150px, 34vw, 240px);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .contact-map {
+    margin-top: 24px;
+  }
+
+  .contact-map iframe {
+    height: clamp(260px, 62vw, 380px);
+  }
+
+  .contact-form .btn {
+    width: 100%;
+  }
+}
