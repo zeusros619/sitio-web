@@ -108,36 +108,88 @@
             </div>
           </div>
 
-          <form class="contact-form reveal" name="contacto" method="POST" action="contacto.html" data-netlify="true" data-netlify-honeypot="bot-field">
-            <p style="display:none"><label>No rellenar este campo: <input name="bot-field" /></label></p>
-            <!-- Netlify Forms exige este campo en los envíos por JavaScript -->
-            <input type="hidden" name="form-name" value="contacto" />
+          
+<form
+  class="contact-form reveal"
+  name="contacto"
+  method="POST"
+  action="/contacto.html"
+  data-netlify="true"
+  netlify
+  data-netlify-honeypot="bot-field"
+>
 
-            <h2 class="contact-title" data-i18n="contact.formtitle">Escríbenos</h2>
+  <!-- Campo oculto para identificar el formulario -->
+  <input type="hidden" name="form-name" value="contacto" />
 
-            <div class="form-field">
-              <label for="nombre" data-i18n="form.yourname">Tu nombre</label>
-              <input type="text" id="nombre" name="nombre" autocomplete="name" required />
-            </div>
+  <!-- Honeypot antispam -->
+  <div hidden>
+    <label>
+      No rellenar este campo:
+      <input name="bot-field" />
+    </label>
+  </div>
 
-            <div class="form-field">
-              <label for="email" data-i18n="form.youremail">Tu correo electrónico</label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
-            </div>
+  <h2 class="contact-title" data-i18n="contact.formtitle">
+    Escríbenos
+  </h2>
 
-            <div class="form-field">
-              <label for="asunto" data-i18n="form.subject">Asunto</label>
-              <input type="text" id="asunto" name="asunto" />
-            </div>
+  <div class="form-field">
+    <label for="nombre" data-i18n="form.yourname">
+      Tu nombre
+    </label>
+    <input
+      type="text"
+      id="nombre"
+      name="nombre"
+      autocomplete="name"
+      required
+    />
+  </div>
 
-            <div class="form-field">
-              <label for="mensaje" data-i18n="form.yourmessage">Tu mensaje</label>
-              <textarea id="mensaje" name="mensaje" required></textarea>
-            </div>
+  <div class="form-field">
+    <label for="email" data-i18n="form.youremail">
+      Tu correo electrónico
+    </label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      autocomplete="email"
+      required
+    />
+  </div>
 
-            <button type="submit" class="btn" data-i18n="form.send">Enviar</button>
-            <p class="form-note" role="status"></p>
-          </form>
+  <div class="form-field">
+    <label for="asunto" data-i18n="form.subject">
+      Asunto
+    </label>
+    <input
+      type="text"
+      id="asunto"
+      name="asunto"
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="mensaje" data-i18n="form.yourmessage">
+      Tu mensaje
+    </label>
+    <textarea
+      id="mensaje"
+      name="mensaje"
+      required
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn" data-i18n="form.send">
+    Enviar
+  </button>
+
+  <p class="form-note" role="status"></p>
+
+</form>
+
 
         </div>
       </div>
